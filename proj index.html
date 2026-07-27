@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+        
+
+        .container {
+            width: 350px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            text-align: center;
+            color: darkslategray;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            background: blue;
+            color: white;
+            border: none;
+        }
+
+        button:disabled {
+            background: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Registration Form</h2>
+
+    <form id="form">
+        <label>Name</label>
+        <input type="text" id="name">
+        <div id="nameError" class="error"></div>
+
+        <label>Email</label>
+        <input type="text" id="email">
+        <div id="emailError" class="error"></div>
+
+        <label>Password</label>
+        <input type="password" id="password">
+        <div id="passwordError" class="error"></div>
+
+        <button type="submit" id="submitBtn" disabled>Register</button>
+    </form>
+</div>
+
+<script>
+let name = document.getElementById("name");
+let email = document.getElementById("email");
+let password = document.getElementById("password");
+let submitBtn = document.getElementById("submitBtn");
+
+function validate() {
+    let valid = true;
+
+    if (name.value.trim() == "") {
+        document.getElementById("nameError").innerHTML = "Name is required";
+        valid = false;
+    } else {
+        document.getElementById("nameError").innerHTML = "";
+    }
+
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email.value)) {
+        document.getElementById("emailError").innerHTML = "Invalid Email";
+        valid = false;
+    } else {
+        document.getElementById("emailError").innerHTML = "";
+    }
+
+    if (password.value.length < 6) {
+        document.getElementById("passwordError").innerHTML = "Minimum 6 characters";
+        valid = false;
+    } else {
+        document.getElementById("passwordError").innerHTML = "";
+    }
+
+    submitBtn.disabled = !valid;
+}
+
+name.addEventListener("input", validate);
+email.addEventListener("input", validate);
+password.addEventListener("input", validate);
+
+document.getElementById("form").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("Registration Successful");
+});
+</script>
+
+</body>
+</html>
